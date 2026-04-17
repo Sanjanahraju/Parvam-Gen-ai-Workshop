@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">💰 Expense Tracker</h1>
+            <ul class="nav-menu">
+                <li><span class="welcome-text">Welcome, {{ session.username }}!</span></li>
+                <li><a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="dashboard-header">
+            <div>
+                <h2>Your Expenses</h2>
+                <p class="total-amount">Total Spent: <strong>${{ "%.2f"|format(total_amount) }}</strong></p>
+            </div>
+            <a href="{{ url_for('add_expense') }}" class="btn btn-success">+ Add Expense</a>
+        </div>
+
+        {% if expenses %}
+            <div class="expenses-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for expense in expenses %}
+                            <tr>
+                                <td><strong>{{ expense.title }}</strong></td>
+                                <td><span class="category-badge">{{ expense.category }}</span></td>
+                                <td class="amount">${{ "%.2f"|format(expense.amount) }}</td>
+                                <td>{{ expense.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>{{ expense.description or 'N/A' }}</td>
+                                <td class="action-buttons">
+                                    <a href="{{ url_for('edit_expense', expense_id=expense.id) }}" class="btn btn-edit">✏️ Edit</a>
+                                    <a href="{{ url_for('delete_expense', expense_id=expense.id) }}" class="btn btn-delete" onclick="return confirm('Are you sure?');">🗑️ Delete</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>No expenses yet. <a href="{{ url_for('add_expense') }}">Add your first expense</a></p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
