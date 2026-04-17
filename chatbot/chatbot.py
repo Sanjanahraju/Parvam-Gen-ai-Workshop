@@ -3,7 +3,7 @@ import sys
 import requests
 
 # If you want, you can set GEMINI_API_KEY in your environment instead of hardcoding.
-API_KEY = os.getenv("GEMINI_API_KEY", "AQ.Ab8RN6K5N4K8WSj4213614RcYNm8tRx87W8PX1xGWAylPRqLaw")
+API_KEY = os.getenv("GEMINI_API_KEY")
 
 # Default Gemini endpoint for Google Generative Language API.
 GEMINI_ENDPOINT = os.getenv(
